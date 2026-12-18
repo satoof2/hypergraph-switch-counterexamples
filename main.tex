@@ -1,0 +1,235 @@
+% Build in this directory with tectonic main.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\hypersetup{pdftitle={How many edges must a hypergraph switch replace?},pdflang={en}}
+\definecolor{ink}{HTML}{16304A}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{clay}{HTML}{993A1F}
+\hypersetup{allcolors=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Uniform hypergraphs\quad / \quad Degree-preserving switches}
+\fancyhead[R]{\sffamily\small\color{ink}Research note}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\topic}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\heading}[2]{\noindent{\sffamily\bfseries\LARGE\color{ink}#1\quad #2\par}\medskip}
+\newcommand{\term}[1]{\textbf{\color{sea}#1.}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}
+How many edges must a\\hypergraph switch replace?\par}
+{\large\sffamily\color{sea}An eleven-vertex counterexample and a sharp asymptotic bound\par}
+\medskip
+Fix the degree of each labeled vertex of a simple $r$-uniform hypergraph. A switch of size $t$ deletes $t$ edges and inserts $t$ new ones, preserving every degree. All intermediate hypergraphs must be simple. We allow \emph{every} replacement meeting these conditions. The size counts deletions.
+
+\term{Main result} For each fixed $r\ge3$, the worst-case switch size needed for connectivity on $n$ vertices is $\Theta_r(n^r)$, even among degree vectors with exactly two realizations. The same holds with a prescribed $r$-partition and one vertex per part in each edge. We give the construction in Sections 3--4. Here is a small example that can be checked by hand.
+
+\topic{1\quad Two realizations on eleven vertices}
+The table assigns a degree $d_v$ and an auxiliary weight $w_v$ to each vertex.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+$v$ &0&1&2&3&4&5&6&7&8&9&10\\\midrule
+$d_v$&19&34&21&32&22&14&29&30&40&27&5\\
+$w_v$&$-9$&17&$-8$&10&$-1$&$-17$&8&9&26&1&$-27$\\\bottomrule
+\end{tabular}
+\end{center}
+Write $\wt(e)=\sum_{v\in e}w_v$ and let $P$ consist of all positive-weight triples. Adding the weights for the $\binom{11}{3}=165$ triples gives $|P|=87$. The eight zero-weight triples are
+\[
+\begin{aligned}
+ A&=\{(0,1,2),(0,3,4),(5,6,7),(8,9,10)\},\\
+ B&=\{(0,5,8),(0,6,9),(1,3,10),(2,4,7)\}.
+\end{aligned}
+\]
+Both $P\cup A$ and $P\cup B$ have the displayed degrees. Each has 91 edges.
+
+\term{Weight lemma} In any realization $H$ of these degrees,
+\[
+ \sum_{e\in H}\wt(e)=\sum_v w_vd_v=\sum_{e\in P}\wt(e).
+\]
+The right side is the maximum over all subsets of the allowed edges. Omitting a positive edge or including a negative one strictly decreases the sum. Thus every realization contains $P$, and its remaining edges have weight zero. This argument works for any uniformity, any fixed set of allowed edges and even lexicographically ordered integer vectors \cite{behrens,deza}.
+
+\term{Why only two} After removing $P$, vertex 0 needs degree two and all other vertices need degree one. Index the triples in each row above from 1 to 4. Each link below is labeled by a vertex that belongs to exactly the two triples at its ends. Exactly one end must be selected.
+\begin{center}
+\begin{tikzpicture}[x=1.86cm,y=1cm]
+\foreach \i/\v in {0/1,1/3,2/4,3/7,4/5,5/8,6/9}
+ \draw[thick,ink!60] (\i,0) -- node[above=1pt,font=\small] {$\v$} (\i+1,0);
+\foreach \i/\v in {0/1,2/2,4/3,6/4}
+ \node[rounded corners=2pt,fill=sea,text=white,minimum width=10mm,minimum height=7mm] at (\i,0) {$A_{\v}$};
+\foreach \i/\v in {1/3,3/4,5/1,7/2}
+ \node[rounded corners=2pt,fill=clay,text=white,minimum width=10mm,minimum height=7mm] at (\i,0) {$B_{\v}$};
+\end{tikzpicture}
+\end{center}
+The path forces alternating choices throughout. Both choices satisfy the remaining constraints. The two realizations differ by four deletions, so no sequence of switches of size at most three connects them. Their degrees are pairwise distinct, hence they are also nonisomorphic.
+
+\newpage
+\heading{2}{Which questions does this answer?}
+
+\term{Three-edge switches} Ferrara and Reiniger asked whether $r$-switches suffice for $r$-uniform hypergraphs \cite{regs}. Behrens proposed that 2-switches and transversal 3-switches suffice for 3-uniform hypergraphs \cite{thesis}. In a transversal 3-switch each deleted triple meets each inserted triple in one vertex. Section 1 gives a negative answer in both cases, even with all switches of size at most three. It gives an upper bound of eleven on the smallest counterexample order. We make no minimality claim.
+
+\term{Balanced labelings} The support-size question in Deza and Onn \cite[Question 1.5]{equatable} also has a negative answer. A nonzero binary labeling balancing selected edges against selected nonedges at every vertex specifies a switch. Summing over vertices gives equally many selected triples on each side. For $P\cup A$ in Section 1, the minimum support is eight, exceeding $2r=6$. This addresses the support bound only.
+
+\topic{Earlier results in discrete tomography}
+A binary array marks a subset of $X\times Y\times Z$. The count at each fixed coordinate value is a vertex degree. A \emph{bad configuration} of weight $t$ consists of $t$ distinct marked points and $t$ distinct unmarked points with equal coordinate counts \cite{flrs}. Exchanging the two sets is exactly a size-$t$ switch. Repetitions, allowed in weakly bad configurations, change the problem.
+
+Santoyo and Vallejo \cite{sv} report that no constant bound on the weight of bad configurations suffices to test uniqueness in this setting. Thus some nonunique arrays admit no small first move. To transfer this obstruction to unrestricted triples, give the three parts constant weights $1,3,-4$. The only zero-weight triples use one vertex per part. Adjoin all positive triples and fix the resulting degrees. The weight lemma gives a bijection preserving all switch sizes.
+
+There is also a direct route from Fishburn et al.\ \cite[Theorem 5]{radon}. For every $K\ge3$ they give a $K$-point planar set with a second realization of its row, column and diagonal counts, although each nonempty proper subset is uniquely determined by its own counts. Map $(i,j)$ to $\{x_i,y_j,z_{i-j}\}$. On the used coordinate values give the vertices weights
+\[
+ w(x_i)=M+i,\qquad w(y_j)=3M-j,\qquad w(z_d)=-4M-d
+\]
+for $M$ greater than three times the largest absolute coordinate or difference. The zero triples have precisely $d=i-j$. Adjoin all positive triples as before. A smaller first switch would replace a proper subset by another with the same three line counts. This gives a lower bound of $K$ on at most $3K$ vertices.
+
+\topic{Two further certificates}
+For $K=4$ the two planar sets are $\{(1,3),(2,1),(3,4),(4,2)\}$ and $\{(1,2),(2,4),(3,1),(4,3)\}$. With $M=40$ we get the last row below. The middle row is a different 12-vertex example whose zero triples are the vertex stars of a cube with its edges labeled $0,\ldots,11$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Certificate & Vertices & Positive & Zero & Realizations & Switch size\\\midrule
+\texttt{eleven} & 11 & 87 & 8 & 2 & 4\\
+\texttt{prism} & 12 & 106 & 8 & 2 & 4\\
+\texttt{tomography} & 12 & 107 & 10 & 2 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+The weights and both residual edge sets are in \texttt{certificates.json}. Checking at most $2^{10}$ subsets of zero triples per case proves the last two counts. For the cube there is a shortcut. Each cube edge must belong to exactly one selected star. Thus adjacent cube vertices have opposite selection status. The cube is connected and bipartite, giving exactly two choices.
+
+\newpage
+\heading{3}{Constructing a large forced switch}
+
+Let $T(d)$ be the least $t$ such that switches of size at most $t$ connect the realizations of a given feasible degree vector $d$. Put $T(d)=0$ when there is only one realization.
+
+\term{Theorem} Fix integers $r\ge3$ and $m\ge1$. Put $R=2^m$ and $k=rm$. In both the unrestricted and the prescribed $r$-partite models there is a degree vector with exactly two realizations and
+\[
+ \boxed{\quad n=(6r^2+16r-12)(R-1)+2r+6,\qquad T(d)=10R^r-6.\quad}
+\]
+The degree vectors are chosen separately in the two models. The construction uses $2\times2$ tables of edge sets. Each table can change its cell counts in only one direction up to scale. Successive tables double the scale, starting from a choice of zero or one at the terminal table.
+
+\topic{Shared groups and private groups}
+Name the parts $X,Y,Z$ and $r-3$ auxiliary parts. In $Z$ place groups $C_{ij}$ for $0\le i\le k$ and $0\le j\le3$, and groups $U_i$ for $0\le i<k$. Set
+\[
+ c_i=2^{\lfloor(k-i)/r\rfloor},\qquad |C_{ij}|=c_i,\qquad
+ |U_i|=c_i^2/c_{i+1}.
+\]
+Assign values $z(C_{0j})=10+j$, $z(U_i)=-1-i$, and $z(C_{i+1,j})=2z(C_{ij})-z(U_i)$.
+All group values are distinct. Each level is an arithmetic progression whose maximum is less than twice its minimum, and the next minimum exceeds twice the current one.
+
+Make four transition tables per level $i<k$, and two end tables, as follows.
+\[
+ \underbrace{\mat{C_{i+1,j}}{C_{ij}}{C_{ij}}{U_i}}_{\text{transition }(i,j)}
+ \qquad\qquad
+ \underbrace{\mat{C_{i0}}{C_{i1}}{C_{i2}}{C_{i3}}}_{\text{end }i\in\{0,k\}}
+\]
+Each table gets its own two row groups in $X$, two column groups in $Y$, and one group in each auxiliary part. A cell stands for the full Cartesian product of its row group, column group, displayed $Z$ group and all its table's auxiliary groups. Its capacity is the product of their sizes.
+
+\topic{Four equal capacities in each table}
+Write $k-i=r\ell+b$ with $1\le b\le r$ and put $u=2^\ell$. The following sizes give each transition cell capacity $T_i=2^{b-1}u^r=2^{k-i-1}$.
+
+\term{Case $b<r$} All displayed $Z$ groups have size $u$. Order the other parts as $X,Y$ followed by the auxiliary parts. Give every private group in the first $b-1$ of these parts size $2u$ and every remaining private group size $u$.
+
+\term{Case $b=r$} The four $Z$ sizes in row order are $u,2u,2u,4u$. Use $(2u,u)$ for the row sizes and for the column sizes. Give each auxiliary group size $2u$. For example the bottom-right cell has capacity $u\cdot u\cdot 4u\cdot(2u)^{r-3}=2^{r-1}u^r$.
+
+At end $i$ all groups have size $c_i$, so the initial and terminal cell capacities are $R^r$ and $1$, respectively.
+
+\topic{Example with $r=3$ and $m=1$}
+There are three transition levels with four tables each. The numbers below are capacities \emph{per cell}. Each selection fills two cells per table, for $2(8+4(4+2+1)+1)=74$ edges.
+\begin{center}
+\begin{tikzpicture}[x=3.1cm,y=1cm]
+\foreach \i/\name/\cap in {0/initial/8,1/level 0/4,2/level 1/2,3/level 2/1,4/terminal/1}{
+  \node[font=\sffamily\small,text=ink] at (\i,.62) {\name};
+  \foreach \dx/\dy in {-.28/.23,.28/-.23}
+    \node[fill=sea!13,text=sea,minimum width=5.3mm,minimum height=4.3mm,inner sep=0pt] at ([xshift=\dx cm,yshift=\dy cm]\i,0) {\small\cap};
+  \foreach \dx/\dy in {-.28/-.23,.28/.23}
+    \node[fill=clay!12,text=clay,minimum width=5.3mm,minimum height=4.3mm,inner sep=0pt] at ([xshift=\dx cm,yshift=\dy cm]\i,0) {\small\cap};
+}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\heading{4}{Why there are exactly two realizations}
+
+\term{Selecting the cells} Give each vertex a vector weight in lexicographic order, with three successive groups of coordinates.
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item Assign the $r$ parts the $r-1$ standard basis vectors and the negative of their sum. A zero sum on $r$ vertices requires one vertex per part.
+\item Number the tables distinctly. For each part other than $X,Z$, use a coordinate giving $+a$ to an $X$ vertex of table $a$ and $-a$ to a vertex in that other part of table $a$, with zero elsewhere. Thus all private vertices of a zero edge belong to the same table.
+\item Give $Z$ vertices their group values $z$ and auxiliary vertices zero. For a table with values $\left(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\right)$ we have $\alpha+\delta=\beta+\gamma$. Give row groups values $(0,\alpha-\gamma)$ and column groups $(-\alpha,-\beta)$. Each cell now requires precisely its displayed $Z$ group for a zero sum.
+\end{enumerate}
+
+\term{Two choices} Set $\eps=(1,-1,-1,1)$ indexed from 0. Let $A$ select both diagonal cells in each transition table with $\eps_j=1$ and both off-diagonal cells otherwise. Select the diagonal at the initial end and the off-diagonal at the terminal end. A selected cell contributes every edge in it. Let $B$ make all the opposite choices.
+
+The two selections give equal degree at every vertex. Each row or column receives one cell's worth of edges, and each auxiliary group receives two. At $C_{ij},C_{i+1,j},U_i$ the respective group totals in $A-B$ from table $(i,j)$ are $(-2,1,1)\eps_jT_i$. They cancel since $\sum_j\eps_j=0$, $T_{i-1}=2T_i$, $R^r=2T_0$ and $T_{k-1}=1$. A full cell assigns the same degree to each vertex of a given group.
+
+\term{Forcing} Adjoin all positive allowed edges $P$ to both selections. Fix their common degrees. The lemma in Section 1 leaves only the zero cells to choose. Compare any completion with $B$. Private row and column totals agree, so each table's cell-count differences have the form $\left(\begin{smallmatrix}x&-x\\-x&x\end{smallmatrix}\right)$. Write $x_{ij}$ for the transition variables and $p,q$ for the initial and terminal variables. The degree equations for $C_{ij}$ give
+\[
+ \eps_j p=2x_{0j},\qquad x_{i-1,j}=2x_{ij}\quad(1\le i<k),\qquad
+ x_{k-1,j}=-\eps_j q .
+\]
+At the terminal end $B$ fills the diagonal and each cell holds one edge. Thus $q=0$ or $-1$. The first choice forces all differences to vanish. The second forces $x_{ij}=\eps_j T_i$ and $p=R^r$. These are exactly the counts of $B$ and $A$, respectively. Every cell is either empty or full, so its count determines its edges. Hence the two realizations are the only ones and
+\[
+ T(d)=|A|=8\sum_{i=0}^{k-1}T_i+2(R^r+1)=10R^r-6 .
+\]
+
+\term{Vertex count} For each $\ell$, the $r$ levels contribute $(5r+7)u$ vertices of $Z$ excluding $C_{kj}$. Private vertices contribute
+$4u\big[\sum_{b=1}^{r-1}(r+b+\min(2,b-1))+2r\big]=(6r^2+10r-20)u$.
+Sum over $\ell=0,\ldots,m-1$ and add four terminal $Z$ vertices and $(r+1)(R+1)$ private end vertices. This gives the stated $n$.
+
+\newpage
+\heading{5}{Consequences and reproducibility}
+
+\term{Growth rate} For fixed $r$, take the largest constructed order at most $n$ and pad with isolated vertices. The formula in Section 3 gives $R=\Theta_r(n)$, and no realization can use an isolated vertex. In the other direction, the two sides of the difference of any two realizations are disjoint and equally large. A direct switch therefore uses at most $\binom nr/2$ deletions. The worst-case minimum switch size is $\Theta_r(n^r)$, even for degree vectors with just two realizations. No optimal leading constant is claimed.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+ & &\multicolumn{2}{c}{$r=3$}&\multicolumn{2}{c}{$r=4$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$m$ & $R$ & vertices & switch size & vertices & switch size\\\midrule
+1 & 2 & 102 & 74 & 162 & 154\\
+2 & 4 & 282 & 634 & 458 & 2,554\\
+3 & 8 & 642 & 5,114 & 1,050 & 40,954\\
+4 &16 & 1,362 & 40,954 & 2,234 & 655,354\\\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Scope} The degree condition in this note concerns individual vertices. Fixing the number of edges through each pair, restricting pairwise edge intersections, or allowing repeated edges gives different problems. The binary array model in Section 2 fixes one-way margins. We make no claim of priority for the examples or asymptotic bounds. In particular, the unboundedness result in \cite{sv} is cited from its abstract. Comparing the quantitative bounds with its full construction remains to be done.
+
+\term{Verification} Run \texttt{python3 verify.py} to reconstruct the examples. Add \texttt{--export} to print the full edge lists as JSON. The second script, \texttt{verify\_family.py}, checks all triples for $r=3,m=1$. It also checks group sizes, cell capacities, degree balances and the rank of the count equations for $3\le r\le8$ and $1\le m\le4$. Sections 3--4 prove the general case without finite enumeration.
+
+\term{Preparation} Generative AI assisted with the constructions, proofs, exposition and verification code. This is a research draft.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{regs} M. Ferrara and B. Reiniger.
+\href{https://dwest.web.illinois.edu/regs/hypdeg.html}{Vertex Degrees in Uniform Hypergraphs}. REGS, Question 1 (2012).
+\bibitem{thesis} S. L. Behrens.
+\href{https://digitalcommons.unl.edu/mathstudent/63/}{Graph Centers, Hypergraph Degree Sequences, and Induced-saturation}.
+PhD thesis, University of Nebraska--Lincoln, 2015. Conjecture 3.4.2, p.~77.
+\bibitem{behrens} S. Behrens, C. Erbes, M. Ferrara, S. Hartke, B. Reiniger, H. Spinoza and C. Tomlinson.
+\href{https://doi.org/10.37236/3414}{New results on degree sequences of uniform hypergraphs}.
+Electron. J. Combin. 20(4), P14 (2013), Section 3.2.
+\bibitem{deza} A. Deza, A. Levin, S. M. Meesum and S. Onn.
+\href{https://doi.org/10.1137/17M1134482}{Optimization over degree sequences}.
+SIAM J. Discrete Math. 32 (2018), 2067--2079.
+\bibitem{equatable} D. Deza and S. Onn.
+\href{https://arxiv.org/pdf/2206.07517\#page=3}{Separable and equatable hypergraphs}.
+Discrete Appl. Math. 332 (2023), 170--179. Question 1.5 in the arXiv version.
+\bibitem{flrs} P. C. Fishburn, J. C. Lagarias, J. A. Reeds and L. A. Shepp.
+\href{https://www.sciencedirect.com/science/article/pii/0012365X9190106C}{Sets uniquely determined by projections on axes II. Discrete case}.
+Discrete Math. 91 (1991), 149--159.
+\bibitem{sv} M. Santoyo and E. Vallejo.
+\href{https://doi.org/10.1016/j.tcs.2008.06.004}{Additivity obstructions for integral matrices and pyramids}.
+Theoret. Comput. Sci. 406 (2008), 136--145.
+\bibitem{radon} P. Fishburn, P. Schwander, L. A. Shepp and R. J. Vanderbei.
+\href{https://vanderbei.princeton.edu/tex/myPapers/discreteRadonTransform.pdf}{The discrete Radon transform and its approximate inversion via linear programming}.
+Discrete Appl. Math. 75 (1997), 39--61.
+\end{thebibliography}
+\endgroup
+\end{document}
