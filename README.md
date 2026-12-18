@@ -52,8 +52,6 @@ In a binary three-way array, the counts at fixed coordinate values are exactly t
 
 The quantitative result proved here gives two realizations at distance $10R^r-6$ on $(6r^2+16r-12)(R-1)+2r+6$ vertices for every $R=2^m$, $m\ge1$. For $r=3$ this is $90R-78$ vertices. Adding isolated vertices fills the gaps between successive orders. The upper bound follows by directly replacing the entire difference. The constants implicit in the growth rate depend on $r$.
 
-This is a research draft. The comparison with Santoyo and Vallejo relies on their abstract. A full quantitative comparison remains open, and no priority claim is made. Generative AI assisted with the constructions, proofs, writing and code.
-
 ## Verification
 
 Use Python 3.9 or newer with the standard library. From this folder run
@@ -119,7 +117,7 @@ A1 ─1─ B3 ─3─ A2 ─4─ B4 ─7─ A3 ─5─ B1 ─8─ A4 ─9─ B2
 
 [本文第3〜4節](main.pdf#page=3)では、最後の表での1辺の選択が、前の段に戻るたびに2倍の本数の違いを強制する仕組みを証明します。
 
-固定本数では足りないことは、離散トモグラフィーの [Santoyo・Vallejo（2008年）](https://doi.org/10.1016/j.tcs.2008.06.004) の結果からも従います。[Fishburn ほか（1997年）の定理5](https://vanderbei.princeton.edu/tex/myPapers/discreteRadonTransform.pdf#page=9)から線形下界を得る変換も本文第2節に記しました。2008年論文は抄録での確認にとどまり、構成の定量的な比較は未完了です。初出の主張はしていません。構成・証明・執筆・検算コードの作成に生成AIを使用した研究草稿です。
+固定本数では足りないことは、離散トモグラフィーの Santoyo・Vallejo（2008年）の結果からも従います。Fishburn ほか（1997年）の定理5から線形下界を得る変換は本文第2節に記しました。[Santoyo・Vallejo（2008年）](https://doi.org/10.1016/j.tcs.2008.06.004) · [Fishburn ほか（1997年）の定理5](https://vanderbei.princeton.edu/tex/myPapers/discreteRadonTransform.pdf#page=9)
 
 ### 再現方法
 

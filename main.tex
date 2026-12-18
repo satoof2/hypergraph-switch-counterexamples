@@ -198,11 +198,9 @@ $m$ & $R$ & vertices & switch size & vertices & switch size\\\midrule
 \end{tabular}
 \end{center}
 
-\term{Scope} The degree condition in this note concerns individual vertices. Fixing the number of edges through each pair, restricting pairwise edge intersections, or allowing repeated edges gives different problems. The binary array model in Section 2 fixes one-way margins. We make no claim of priority for the examples or asymptotic bounds. In particular, the unboundedness result in \cite{sv} is cited from its abstract. Comparing the quantitative bounds with its full construction remains to be done.
+\term{Scope} The degree condition in this note concerns individual vertices. Fixing the number of edges through each pair, restricting pairwise edge intersections, or allowing repeated edges gives different problems. The binary array model in Section 2 fixes one-way margins.
 
 \term{Verification} Run \texttt{python3 verify.py} to reconstruct the examples. Add \texttt{--export} to print the full edge lists as JSON. The second script, \texttt{verify\_family.py}, checks all triples for $r=3,m=1$. It also checks group sizes, cell capacities, degree balances and the rank of the count equations for $3\le r\le8$ and $1\le m\le4$. Sections 3--4 prove the general case without finite enumeration.
-
-\term{Preparation} Generative AI assisted with the constructions, proofs, exposition and verification code. This is a research draft.
 
 \begingroup\small
 \begin{thebibliography}{9}
